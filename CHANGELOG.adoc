@@ -6,6 +6,7 @@
 * Fix `listJiraIssueComments` returning no comments when `max_results` is omitted
 * Fix `resolveDiscussion` description claiming it can reopen threads
 * *Breaking change*: Rename `ANNOYER_MODEL` env variable to `ANTHROPIC_MODEL`
+* Bump `gitlab.com/gitlab-org/api/client-go/v3` from 3.35.0 to 3.57.0
 
 == 0.0.4
 
