@@ -76,7 +76,6 @@ review:
   rules:
     - if: "$CI_MERGE_REQUEST_ID"
   image: ghcr.io/slonopotamus/annoyer:{version}
-  entrypoint: [""]
   variables:
     ANTHROPIC_BASE_URL: your anthropic-compatible LLM provider
     ANTHROPIC_MODEL: your/model-id
@@ -84,9 +83,6 @@ review:
   script:
     - annoyer
 ----
-
-The `entrypoint: [""]` line clears the image's entrypoint (the image runs
-`annoyer` directly by default), so the script runs via `sh` as usual.
 
 The Docker image is published to the GitHub container registry on every
 release. Alternatively, install the binary directly:
