@@ -75,15 +75,18 @@ If the repository contains a `REVIEW.md` file on the merge request's head ref, a
 review:
   rules:
     - if: "$CI_MERGE_REQUEST_ID"
-  image: golang:1.27
+  image: ghcr.io/slonopotamus/annoyer:{version}
   variables:
     ANTHROPIC_BASE_URL: your anthropic-compatible LLM provider
     ANTHROPIC_MODEL: your/model-id
     GITLAB_TOKEN: your token
   script:
-    - go install github.com/slonopotamus/annoyer@{version}
     - annoyer
 ----
+
+The Docker image is published to the GitHub container registry on every
+release. Alternatively, install the binary directly:
+`go install github.com/slonopotamus/annoyer@{version}`.
 
 == Building
 

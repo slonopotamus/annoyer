@@ -3,6 +3,8 @@
 
 == Unreleased
 
+* Add Docker image, published to GHCR on release
+
 == 0.0.5
 
 * Fix `listJiraIssueComments` returning no comments when `max_results` is omitted
