@@ -117,7 +117,7 @@ type listTreeParams struct {
 }
 
 type resolveMergeRequestDiscussionParams struct {
-	MergeRequest int64                                        `json:"merge_request_id"`
+	MergeRequest int64                                       `json:"merge_request_id"`
 	DiscussionID string                                      `json:"discussion_id"`
 	Options      gitlab.ResolveMergeRequestDiscussionOptions `json:"options"`
 }
