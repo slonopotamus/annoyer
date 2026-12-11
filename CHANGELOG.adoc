@@ -1,7 +1,7 @@
 = Changelog
 :icons: font
 
-== Unreleased
+== 0.0.6
 
 * Allow `resolveDiscussion` to unresolve threads: pass `options.resolved: false`
 * Add Docker image, published to GHCR on release
