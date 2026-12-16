@@ -9,7 +9,7 @@ import (
 	"github.com/anthropics/anthropic-sdk-go"
 )
 
-func runLLM(ctx context.Context, model string, prompt []string, tools []anthropic.BetaTool) error {
+func runLLM(ctx context.Context, client anthropic.Client, model string, prompt []string, tools []anthropic.BetaTool) error {
 	runnerParams := anthropic.BetaToolRunnerParams{
 		MaxTokens: math.MaxInt64,
 		Model:     model,
@@ -27,8 +27,7 @@ func runLLM(ctx context.Context, model string, prompt []string, tools []anthropi
 		)
 	}
 
-	aiClient := anthropic.NewClient()
-	runner := aiClient.Beta.Messages.NewToolRunnerStreaming(tools, runnerParams)
+	runner := client.Beta.Messages.NewToolRunnerStreaming(tools, runnerParams)
 
 	for events, err := range runner.AllStreaming(ctx) {
 		if err != nil {

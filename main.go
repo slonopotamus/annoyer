@@ -87,9 +87,20 @@ func doMain(ctx context.Context, allowedRoots []string) error {
 		tools = append(tools, jiraTools...)
 	}
 
+	anthropicClient := anthropic.NewClient()
+
 	llmModel := os.Getenv("ANTHROPIC_MODEL")
 	if llmModel == "" {
-		llmModel = anthropic.ModelClaudeOpus5
+		models, err := anthropicClient.Models.List(ctx, anthropic.ModelListParams{})
+		if err != nil {
+			return err
+		}
+
+		if len(models.Data) == 0 {
+			return fmt.Errorf("no models available")
+		}
+		llmModel = models.Data[0].ID
+		log.Printf("ANTHROPIC_MODEL is not set, using %s", llmModel)
 	}
 
 	if len(allowedRoots) > 0 {
@@ -116,7 +127,7 @@ func doMain(ctx context.Context, allowedRoots []string) error {
 		prompt = string(promptFile)
 	}
 
-	return runLLM(ctx, llmModel, []string{fmt.Sprintf("You are reviewing merge request %d", mergeRequestId), prompt}, tools)
+	return runLLM(ctx, anthropicClient, llmModel, []string{fmt.Sprintf("You are reviewing merge request %d", mergeRequestId), prompt}, tools)
 }
 
 func newAnnoyerCommand() *cobra.Command {

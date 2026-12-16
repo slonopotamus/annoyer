@@ -1,6 +1,10 @@
 = Changelog
 :icons: font
 
+== Unreleased
+
+* Default `ANTHROPIC_MODEL` to the newest model from the API's model list
+
 == 0.0.6
 
 * Allow `resolveDiscussion` to unresolve threads: pass `options.resolved: false`
