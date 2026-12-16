@@ -1,7 +1,7 @@
 = Changelog
 :icons: font
 
-== Unreleased
+== 0.0.7
 
 * Default `ANTHROPIC_MODEL` to the newest model from the API's model list
 
