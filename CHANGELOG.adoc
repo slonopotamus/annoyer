@@ -1,6 +1,10 @@
 = Changelog
 :icons: font
 
+== Unreleased
+
+* Build Docker image for linux/arm64 in addition to linux/amd64
+
 == 0.0.7
 
 * Default `ANTHROPIC_MODEL` to the newest model from the API's model list

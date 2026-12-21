@@ -34,7 +34,7 @@ Environment variables:
 
 |`ANTHROPIC_MODEL`
 |set yourself, optional
-|LLM model ID passed to the LLM API, defaults to `claude-opus-5`
+|LLM model ID passed to the LLM API, defaults to the newest model from the LLM API's model list
 
 |`GITLAB_TOKEN`
 |set yourself, required
