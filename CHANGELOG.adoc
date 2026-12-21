@@ -3,6 +3,9 @@
 
 == Unreleased
 
+* Fix `createDiscussion` documentation claiming it can reply to an existing thread
+* Fix `ANTHROPIC_MODEL` default documented as `claude-opus-5` in README
+* Document `--allowed-roots` command-line option
 * Build Docker image for linux/arm64 in addition to linux/amd64
 
 == 0.0.7

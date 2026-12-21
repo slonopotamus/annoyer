@@ -68,6 +68,11 @@ Environment variables:
 
 If the repository contains a `REVIEW.md` file on the merge request's head ref, annoyer will download it and use as LLM prompt.
 
+=== Command-line options
+
+`--allowed-roots`: comma-separated list of additional directories the local file tools
+(read, glob, grep) may access. The tools are only added when this option is used.
+
 === GitLab CI example
 
 [source,yaml,subs="attributes+"]
@@ -85,7 +90,7 @@ review:
 ----
 
 The Docker image is published to the GitHub container registry on every
-release. Alternatively, install the binary directly:
+release, for `linux/amd64` and `linux/arm64`. Alternatively, install the binary directly:
 `go install github.com/slonopotamus/annoyer@{version}`.
 
 == Building
@@ -101,7 +106,7 @@ The agent is given GitLab tools:
 
 * `approveMergeRequest` — approve the MR
 * `compare` — compare two refs (branch/tag/SHA) and return the diff between them
-* `createDiscussion` — create a (possibly inline) thread on the MR; can reply to an existing thread
+* `createDiscussion` — create a (possibly inline) thread on the MR
 * `createMergeRequestNote` — add a top-level note
 * `getBranch` — get a branch by name, including its HEAD commit SHA
 * `getCommit` — get a commit by SHA
